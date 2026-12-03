@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Your Nutricrew code</title>
+<meta name="description" content="You have been invited to Nutricrew. Install the app and type your code at checkout.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121214">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nutricrew">
+<meta property="og:title" content="You've been invited to Nutricrew">
+<meta property="og:description" content="The food tracker built for the Gulf. Open the link to see your code.">
+<meta property="og:image" content="https://nutricrew.app/assets/icon-1024.png">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<!-- One page, both languages. assets/join.js reads ?ref=CODE from the address,
+     shows the block matching ?lang= or the phone's language, and hides the
+     other. Without JavaScript both blocks show, one after the other. -->
+
+<!-- ===================== English ===================== -->
+<div data-lang="en" lang="en" dir="ltr" data-title="Your Nutricrew code">
+
+<header class="wrap top">
+  <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="36" height="36">Nutricrew</a>
+  <nav aria-label="Site">
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+    <button type="button" class="lang-btn js-lang" data-to="ar" lang="ar">العربية</button>
+  </nav>
+</header>
+
+<main class="wrap narrow join">
+
+  <div class="js-with-code" hidden>
+    <h1>You've been invited to Nutricrew</h1>
+    <p class="lead">Type this code at checkout in the app to get the discount that comes with it.</p>
+    <div class="code-card">
+      <span class="code-label">Your code</span>
+      <strong class="code js-code"></strong>
+      <button type="button" class="btn js-copy" data-done="Code copied ✓" data-failed="Could not copy. Press and hold the code to copy it.">Copy code</button>
+      <p class="status js-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="js-no-code" hidden>
+    <h1>This link is missing its code</h1>
+    <p class="lead">Ask the person who invited you for their Nutricrew code, then type it at checkout in the app.</p>
+    <div class="code-card"><span class="code-label">No code in this link</span></div>
+  </div>
+
+  <noscript>
+    <h1>You've been invited to Nutricrew</h1>
+    <p class="lead">Your code is the last part of this page's address, after <b dir="ltr">ref=</b>. Type it at checkout in the app.</p>
+    <div class="code-card"><span class="code-label">Look at the address bar</span></div>
+  </noscript>
+
+  <ol class="steps">
+    <li>
+      <b>Install Nutricrew</b>
+      <span>The app is not in the stores yet. Keep your code; it will work as soon as the app is out.</span>
+      <!-- STORE LINKS — when the app is published, turn each <span class="store soon">
+           into <a class="store" href="STORE URL">, change "Coming soon" to
+           "Get it on" / "Download on the", and reword the sentence above. -->
+      <div class="stores">
+        <span class="store soon"><small>Coming soon</small><b>Google Play</b></span>
+        <span class="store soon"><small>Coming soon</small><b>App Store</b></span>
+      </div>
+    </li>
+    <li>
+      <b>Type the code at checkout</b>
+      <span>When you choose Premium, enter the code in the referral code field. The discount shows before you pay.</span>
+    </li>
+  </ol>
+
+  <p class="fine">This page keeps nothing about you: no cookies and no tracking. The code is only read from the link you opened.</p>
+</main>
+
+<footer class="wrap foot">
+  <div class="links">
+    <a href="../">Home</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="../terms/">Terms</a>
+    <a href="mailto:support@nutricrew.app">Contact</a>
+  </div>
+  <p>© 2026 Services and Accessible Knowledge for Investment SPC</p>
+  <p>North Aludhaybah, Bousher, Muscat Governorate, P.C. 130, Sultanate of Oman</p>
+</footer>
+
+</div>
+
+<!-- ===================== العربية ===================== -->
+<div data-lang="ar" lang="ar" dir="rtl" data-title="كودك في Nutricrew">
+
+<header class="wrap top">
+  <a class="brand" href="../ar/"><img src="../assets/icon.svg" alt="" width="36" height="36"><span lang="en" dir="ltr">Nutricrew</span></a>
+  <nav aria-label="الموقع">
+    <a href="../ar/privacy/">الخصوصية</a>
+    <a href="../ar/terms/">الشروط</a>
+    <button type="button" class="lang-btn js-lang" data-to="en" lang="en" dir="ltr">English</button>
+  </nav>
+</header>
+
+<main class="wrap narrow join">
+
+  <div class="js-with-code" hidden>
+    <h1>تمت دعوتك إلى <span lang="en" dir="ltr">Nutricrew</span></h1>
+    <p class="lead">اكتب هذا الكود عند الدفع داخل التطبيق لتحصل على الخصم المرتبط به.</p>
+    <div class="code-card">
+      <span class="code-label">كودك</span>
+      <strong class="code js-code"></strong>
+      <button type="button" class="btn js-copy" data-done="تم نسخ الكود ✓" data-failed="تعذّر النسخ. اضغط مطوّلًا على الكود لنسخه.">نسخ الكود</button>
+      <p class="status js-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="js-no-code" hidden>
+    <h1>هذا الرابط لا يحتوي على كود</h1>
+    <p class="lead">اطلب الكود ممن دعاك إلى <span lang="en" dir="ltr">Nutricrew</span>، ثم اكتبه عند الدفع داخل التطبيق.</p>
+    <div class="code-card"><span class="code-label">لا يوجد كود في هذا الرابط</span></div>
+  </div>
+
+  <noscript>
+    <h1>تمت دعوتك إلى <span lang="en" dir="ltr">Nutricrew</span></h1>
+    <p class="lead">كودك هو آخر جزء في عنوان هذه الصفحة، بعد <b dir="ltr">ref=</b>. اكتبه عند الدفع داخل التطبيق.</p>
+    <div class="code-card"><span class="code-label">انظر إلى شريط العنوان</span></div>
+  </noscript>
+
+  <ol class="steps">
+    <li>
+      <b>ثبّت تطبيق <span lang="en" dir="ltr">Nutricrew</span></b>
+      <span>التطبيق لم يُنشر في المتاجر بعد. احتفظ بكودك؛ سيعمل فور صدور التطبيق.</span>
+      <!-- روابط المتاجر: انظر التعليق في القسم الإنجليزي أعلاه. -->
+      <div class="stores">
+        <span class="store soon"><small>قريبًا</small><b lang="en" dir="ltr">Google Play</b></span>
+        <span class="store soon"><small>قريبًا</small><b lang="en" dir="ltr">App Store</b></span>
+      </div>
+    </li>
+    <li>
+      <b>اكتب الكود عند الدفع</b>
+      <span>عند اختيار الاشتراك المدفوع، أدخل الكود في خانة كود الإحالة، وسيظهر الخصم قبل أن تدفع.</span>
+    </li>
+  </ol>
+
+  <p class="fine">هذه الصفحة لا تحتفظ بأي شيء عنك: لا ملفات تعريف ارتباط ولا تتبّع. يُقرأ الكود من الرابط الذي فتحته فقط.</p>
+</main>
+
+<footer class="wrap foot">
+  <div class="links">
+    <a href="../ar/">الرئيسية</a>
+    <a href="../ar/privacy/">سياسة الخصوصية</a>
+    <a href="../ar/terms/">الشروط</a>
+    <a href="mailto:support@nutricrew.app">تواصل معنا</a>
+  </div>
+  <p>© 2026 الخدمة والمعرفة الميسّرة للاستثمار ش ش و</p>
+  <p>العذيبة الشمالية، بوشر، محافظة مسقط، الرمز البريدي 130، سلطنة عُمان</p>
+</footer>
+
+</div>
+
+<script src="../assets/join.js"></script>
+</body>
+</html>

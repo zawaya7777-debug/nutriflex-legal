@@ -1,0 +1,249 @@
+/* nutricrew.app — one stylesheet for every page.
+   Colours and radii are the app's own (lib/theme/app_theme.dart, AppColors.dark
+   and AppRadius). No web fonts: the phone's own typeface, like any system app.
+   Logical properties throughout, so the Arabic pages (dir="rtl") mirror
+   without a second stylesheet. */
+
+:root {
+  --bg: #121214;
+  --surface: #1C1C20;
+  --inset: #141416;
+  --border: #2A2A30;
+  --text: #FFFFFF;
+  --text-2: #9A9AA4;
+  --text-3: #5E5E68;
+  --accent: #2EE86B;
+  --accent-2: #2FE0B0;
+  --accent-soft: #15331C;
+  --accent-border: #1E5235;
+  --on-accent: #0E1A11;
+  --premium: #E8B13A;
+  --premium-soft: #342714;
+  --premium-border: #5C4620;
+  --warning: #FF7A3D;
+  --r-card: 16px;
+  --r-pill: 24px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+:lang(ar) {
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic",
+    "Noto Naskh Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+  line-height: 1.85;
+  letter-spacing: 0;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.5; }
+
+[hidden] { display: none !important; }
+
+.wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: 20px; }
+.wrap.narrow { max-width: 760px; }
+
+/* ---- Header ---------------------------------------------------------- */
+
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px 16px;
+  padding-block: 18px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--text); font-weight: 800; font-size: 19px; letter-spacing: .2px;
+}
+.brand:hover { text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; display: block; }
+.top nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; font-size: 14.5px; }
+.top nav a { color: var(--text-2); padding-block: 6px; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--text); text-decoration: none; }
+.top nav .lang, .lang-btn {
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-pill);
+  padding: 6px 14px; font: inherit; font-size: 14px; line-height: 1.4; cursor: pointer;
+}
+.top nav .lang:hover, .lang-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+
+/* ---- Home: hero ------------------------------------------------------ */
+
+.hero {
+  display: grid; gap: 36px; align-items: center;
+  padding-block: 36px 56px;
+}
+.eyebrow {
+  display: inline-block; margin-block-end: 16px;
+  color: var(--accent); background: var(--accent-soft);
+  border: 1px solid var(--accent-border); border-radius: var(--r-pill);
+  padding: 4px 14px; font-size: 13.5px; font-weight: 600;
+}
+.hero h1 { font-size: clamp(31px, 6.2vw, 52px); font-weight: 800; letter-spacing: -.5px; }
+:lang(ar) .hero h1 { letter-spacing: 0; }
+.hero .lead { margin-block-start: 18px; color: var(--text-2); font-size: clamp(16.5px, 2.2vw, 19px); max-width: 34em; }
+
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
+.store {
+  display: inline-flex; flex-direction: column; justify-content: center;
+  min-width: 168px; padding: 10px 18px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--r-card);
+  line-height: 1.3;
+}
+.store small { color: var(--text-2); font-size: 12px; }
+.store b { font-size: 16.5px; font-weight: 700; }
+.store.soon { border-style: dashed; cursor: default; }
+.store.soon small { color: var(--premium); font-weight: 600; }
+.stores-note { margin-block-start: 12px; color: var(--text-2); font-size: 13.5px; }
+
+.hero-art { justify-self: center; width: min(200px, 56vw); }
+.hero-art svg { display: block; width: 100%; height: auto; }
+
+/* ---- Home: sections -------------------------------------------------- */
+
+.block { padding-block: 28px; }
+.block > h2 { font-size: clamp(23px, 3.6vw, 30px); font-weight: 800; margin-block-end: 20px; }
+
+.grid { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-card); padding: 20px;
+}
+.card h3 { font-size: 17px; font-weight: 700; margin-block-end: 6px; }
+.card p { color: var(--text-2); font-size: 15px; }
+.card p + p { margin-block-start: 10px; }
+
+.card.gold {
+  background: linear-gradient(135deg, var(--premium-soft), var(--surface));
+  border-color: var(--premium-border);
+}
+[dir="rtl"] .card.gold { background: linear-gradient(225deg, var(--premium-soft), var(--surface)); }
+.card.gold h3 { color: var(--premium); }
+.card.notice { border-color: var(--accent-border); background: var(--inset); }
+.card.notice h3 { color: var(--accent); }
+.duo { display: grid; gap: 14px; }
+
+.contact dl { margin: 0; display: grid; gap: 14px; }
+.contact dt { color: var(--text-2); font-size: 13.5px; }
+.contact dd { margin: 2px 0 0; font-size: 16.5px; font-weight: 600; }
+
+/* ---- Legal pages ----------------------------------------------------- */
+
+.legal {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-card); padding: 26px 20px; margin-block: 14px 28px;
+}
+.legal h1 { font-size: clamp(25px, 4.4vw, 32px); font-weight: 800; margin-block-end: 6px; }
+.legal h2 { font-size: 17.5px; font-weight: 700; color: var(--accent); margin-block: 28px 6px; }
+.legal p { margin-block-end: 10px; }
+.legal .meta { color: var(--text-2); font-size: 13.5px; margin-block-end: 16px; }
+.legal .intro { color: var(--text-2); }
+.legal .contact-line { margin-block: 28px 0; padding-block-start: 16px; border-block-start: 1px solid var(--border); }
+
+/* ---- Join page ------------------------------------------------------- */
+
+.join { padding-block: 20px 36px; text-align: center; }
+.join h1 { font-size: clamp(26px, 5.4vw, 38px); font-weight: 800; }
+.join .lead { color: var(--text-2); margin-block-start: 10px; font-size: 17px; }
+.join > div[lang] { margin-block-start: 32px; }
+.code-card {
+  margin-block: 26px; padding: 24px 18px;
+  background: linear-gradient(135deg, var(--premium-soft), var(--surface));
+  border: 1px solid var(--premium-border); border-radius: var(--r-card);
+}
+.code-label { color: var(--text-2); font-size: 13.5px; }
+.code {
+  display: block; margin-block: 6px 18px;
+  font: 800 clamp(34px, 11vw, 60px)/1.15 ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+  letter-spacing: .06em; color: var(--premium);
+  direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere;
+  user-select: all; -webkit-user-select: all;
+}
+.btn {
+  display: inline-block; min-width: 180px;
+  background: var(--accent); color: var(--on-accent);
+  border: 0; border-radius: var(--r-card); padding: 14px 22px;
+  font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.done { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-border); }
+.status { min-height: 1.6em; margin-block-start: 10px; color: var(--text-2); font-size: 14px; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; text-align: start; counter-reset: step; }
+.steps li {
+  counter-increment: step; position: relative;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+  padding-block: 16px; padding-inline: 62px 18px;
+}
+.steps li::before {
+  content: counter(step); position: absolute; inset-inline-start: 16px; inset-block-start: 16px;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; line-height: 1;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+  font-weight: 800; font-size: 15px;
+}
+.steps li > b { display: block; font-size: 16.5px; }
+.steps li > span { display: block; color: var(--text-2); font-size: 15px; }
+.steps .stores { margin-block-start: 12px; }
+.join .fine { margin-block-start: 22px; color: var(--text-2); font-size: 13.5px; }
+.join-lang { display: flex; justify-content: center; gap: 8px; }
+.lang-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* ---- Footer ---------------------------------------------------------- */
+
+.foot {
+  margin-block-start: 36px; padding-block: 26px 40px;
+  border-block-start: 1px solid var(--border);
+  color: var(--text-2); font-size: 14px;
+}
+.foot .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-block-end: 12px; }
+.foot .links a { color: var(--text); }
+.foot p + p { margin-block-start: 4px; }
+
+/* ---- Wider screens --------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .wrap { padding-inline: 28px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .duo { grid-template-columns: repeat(2, 1fr); }
+  .legal { padding: 36px 34px; }
+  .contact dl { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.25fr .75fr; padding-block: 56px 72px; }
+  .hero-art { width: 300px; justify-self: end; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .top nav .lang, .lang-btn { transition: filter .15s, color .15s, border-color .15s, background-color .15s; }
+}
+
+/* ---- Paper: the legal pages are the ones people print ----------------- */
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; }
+  .top nav, .foot .links, .stores, .hero-art { display: none; }
+  .brand, .foot { color: #000; }
+  .legal, .card { background: #fff; border: 0; padding: 0; }
+  .legal h2 { color: #000; }
+  .legal .intro, .legal .meta, .card p { color: #333; }
+  a { color: #000; text-decoration: underline; }
+}
